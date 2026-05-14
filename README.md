@@ -37,6 +37,25 @@ npm run dev
 - Asked AI to build a frontend UI that accepts string transcription, analyze button and another interface for displaying response.
 - Populated App.js, App.css file in frontend.
 - Since the fetch request was being blocked by cors policy, add CORS in server.js.
+```bash
 > npm i cors
 > npm start
+```
+
+## Step 5: Customizing Prompt for Ollama
+
+- Edited analyzePrompt.js according to the DeepThought's requirement.
+- Asked it response in JSON format.
+```JSON
+{
+  "score": { "value": number, "label": string, "band": string, "justification": string, "confidence": "low|medium|high" },
+  "evidence": [ { "quote": string, "signal": "positive|negative|neutral", "dimension": string, "interpretation": string } ],
+  "kpiMapping": [ { "kpi": string, "evidence": string, "systemOrPersonal": "system|personal" } ],
+  "gaps": [ { "dimension": string, "detail": string } ],
+  "followUpQuestions": [ { "question": string, "targetGap": string, "lookingFor": string } ]
+}
+```
+- Edited App.jsx to handle the JSON response.
+- Response time 30sec-2 min.
+- Model llama3.2:1b is not very effective and is inconsistent in it's result.
 

@@ -16,7 +16,7 @@ function App() {
     setError('');
     setAnalysis(null);
     try {
-      const response = await fetch('http://localhost:5000/api/analyze', {
+      const response = await fetch(' http://localhost:5000/api/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ transcript })
@@ -28,7 +28,6 @@ function App() {
       const data = await response.json();
       setAnalysis(data);
       console.log(data);
-      console.log(analysis);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -68,10 +67,181 @@ return (
       </button>
       {error && <div className="error">❌ {error}</div>}
     </div>
-    <div>
-      <textarea rows={20} placeholder='Response'
-      value={analysis} />
-    </div>
-    </div>
-  )}
+
+    {analysis && (
+      <div className="results">
+        {/* Editable Score Section */}
+        <div className="card score-card">
+          <h2>Suggested Score</h2>
+          <input 
+            type="number" 
+            min="1" 
+            max="10" 
+            value={analysis.score?.value || 0}
+            onChange={(e) => setAnalysis({...analysis, score: {...analysis.score, value: parseInt(e.target.value)}})}
+            style={{width: '60px', fontSize: '24px', fontWeight: 'bold'}}
+          />
+          <span> – </span>
+          <input 
+            value={analysis.score?.label || ''}
+            onChange={(e) => setAnalysis({...analysis, score: {...analysis.score, label: e.target.value}})}
+            style={{fontSize: '18px', fontWeight: 'bold', width: '200px'}}
+          />
+          <span className={`band ${analysis.score?.band?.toLowerCase().replace(' ', '-')}`}>
+            {analysis.score?.band}
+          </span>
+          <p><strong>Justification:</strong> <textarea value={analysis.score?.justification || ''} onChange={(e) => setAnalysis({...analysis, score: {...analysis.score, justification: e.target.value}})} rows={3} style={{width: '100%'}} /></p>
+          <p><strong>Confidence:</strong> {analysis.score?.confidence || 'medium'} <span className="info-icon" title="Review manually if confidence low">ⓘ</span></p>
+        </div>
+
+        {/* Editable Evidence */}
+        <div className="card">
+          <h2>Extracted Evidence <button onClick={() => alert('Click any quote to edit. Add new evidence using the + button below.')}>ℹ️</button></h2>
+          {analysis.evidence?.length > 0 ? (
+            analysis.evidence.map((e, idx) => (
+              <div key={idx} className={`evidence-item signal-${e.signal}`}>
+                <textarea value={e.quote} onChange={(ev) => {
+                  const newEvidence = [...analysis.evidence];
+                  newEvidence[idx].quote = ev.target.value;
+                  setAnalysis({...analysis, evidence: newEvidence});
+                }} rows={2} style={{width: '100%'}} />
+                <select value={e.signal} onChange={(ev) => {
+                  const newEvidence = [...analysis.evidence];
+                  newEvidence[idx].signal = ev.target.value;
+                  setAnalysis({...analysis, evidence: newEvidence});
+                }}>
+                  <option value="positive">✅ Positive</option>
+                  <option value="negative">❌ Negative</option>
+                  <option value="neutral">⚪ Neutral</option>
+                </select>
+                <input value={e.dimension} onChange={(ev) => {
+                  const newEvidence = [...analysis.evidence];
+                  newEvidence[idx].dimension = ev.target.value;
+                  setAnalysis({...analysis, evidence: newEvidence});
+                }} placeholder="dimension" />
+                <textarea value={e.interpretation} onChange={(ev) => {
+                  const newEvidence = [...analysis.evidence];
+                  newEvidence[idx].interpretation = ev.target.value;
+                  setAnalysis({...analysis, evidence: newEvidence});
+                }} rows={2} placeholder="interpretation" style={{width: '100%'}} />
+                <button onClick={() => {
+                  const newEvidence = analysis.evidence.filter((_, i) => i !== idx);
+                  setAnalysis({...analysis, evidence: newEvidence});
+                }}>🗑️ Remove</button>
+              </div>
+            ))
+          ) : <p>No evidence yet.</p>}
+          <button onClick={() => setAnalysis({...analysis, evidence: [...(analysis.evidence || []), {quote: "", signal: "neutral", dimension: "", interpretation: ""}]})}>➕ Add Evidence</button>
+        </div>
+
+        {/* Editable KPI Mapping */}
+        <div className="card">
+          <h2>KPI Impact</h2>
+          {analysis.kpiMapping?.length > 0 ? (
+            analysis.kpiMapping.map((k, idx) => (
+              <div key={idx}>
+                <input value={k.kpi} onChange={(ev) => {
+                  const newKpi = [...analysis.kpiMapping];
+                  newKpi[idx].kpi = ev.target.value;
+                  setAnalysis({...analysis, kpiMapping: newKpi});
+                }} placeholder="KPI" />
+                <textarea value={k.evidence} onChange={(ev) => {
+                  const newKpi = [...analysis.kpiMapping];
+                  newKpi[idx].evidence = ev.target.value;
+                  setAnalysis({...analysis, kpiMapping: newKpi});
+                }} placeholder="evidence" />
+                <select value={k.systemOrPersonal} onChange={(ev) => {
+                  const newKpi = [...analysis.kpiMapping];
+                  newKpi[idx].systemOrPersonal = ev.target.value;
+                  setAnalysis({...analysis, kpiMapping: newKpi});
+                }}>
+                  <option value="system">🏗️ System</option>
+                  <option value="personal">👤 Personal</option>
+                </select>
+                <button onClick={() => {
+                  const newKpi = analysis.kpiMapping.filter((_, i) => i !== idx);
+                  setAnalysis({...analysis, kpiMapping: newKpi});
+                }}>🗑️</button>
+              </div>
+            ))
+          ) : <p>No KPI mapping yet.</p>}
+          <button onClick={() => setAnalysis({...analysis, kpiMapping: [...(analysis.kpiMapping || []), {kpi: "", evidence: "", systemOrPersonal: "personal"}]})}>➕ Add KPI</button>
+        </div>
+
+        {/* Editable Gaps */}
+        <div className="card">
+          <h2>Gap Analysis</h2>
+          {analysis.gaps?.length > 0 ? (
+            analysis.gaps.map((g, idx) => (
+              <div key={idx}>
+                <input value={g.dimension} onChange={(ev) => {
+                  const newGaps = [...analysis.gaps];
+                  newGaps[idx].dimension = ev.target.value;
+                  setAnalysis({...analysis, gaps: newGaps});
+                }} placeholder="dimension" />
+                <textarea value={g.detail} onChange={(ev) => {
+                  const newGaps = [...analysis.gaps];
+                  newGaps[idx].detail = ev.target.value;
+                  setAnalysis({...analysis, gaps: newGaps});
+                }} placeholder="detail" />
+                <button onClick={() => {
+                  const newGaps = analysis.gaps.filter((_, i) => i !== idx);
+                  setAnalysis({...analysis, gaps: newGaps});
+                }}>🗑️</button>
+              </div>
+            ))
+          ) : <p>No gaps identified.</p>}
+          <button onClick={() => setAnalysis({...analysis, gaps: [...(analysis.gaps || []), {dimension: "", detail: ""}]})}>➕ Add Gap</button>
+        </div>
+
+        {/* Editable Follow-up Questions */}
+        <div className="card">
+          <h2>Follow-up Questions</h2>
+          {analysis.followUpQuestions?.length > 0 ? (
+            analysis.followUpQuestions.map((q, idx) => (
+              <div key={idx}>
+                <textarea value={q.question} onChange={(ev) => {
+                  const newQ = [...analysis.followUpQuestions];
+                  newQ[idx].question = ev.target.value;
+                  setAnalysis({...analysis, followUpQuestions: newQ});
+                }} placeholder="question" rows={2} style={{width: '100%'}} />
+                <input value={q.targetGap} onChange={(ev) => {
+                  const newQ = [...analysis.followUpQuestions];
+                  newQ[idx].targetGap = ev.target.value;
+                  setAnalysis({...analysis, followUpQuestions: newQ});
+                }} placeholder="target gap" style={{width: '45%'}} />
+                <input value={q.lookingFor} onChange={(ev) => {
+                  const newQ = [...analysis.followUpQuestions];
+                  newQ[idx].lookingFor = ev.target.value;
+                  setAnalysis({...analysis, followUpQuestions: newQ});
+                }} placeholder="looking for" style={{width: '45%'}} />
+                <button onClick={() => {
+                  const newQ = analysis.followUpQuestions.filter((_, i) => i !== idx);
+                  setAnalysis({...analysis, followUpQuestions: newQ});
+                }}>🗑️</button>
+              </div>
+            ))
+          ) : <p>No follow-up questions yet.</p>}
+          <button onClick={() => setAnalysis({...analysis, followUpQuestions: [...(analysis.followUpQuestions || []), {question: "", targetGap: "", lookingFor: ""}]})}>➕ Add Question</button>
+        </div>
+
+        {/* Export Button */}
+        <div className="card">
+          <button onClick={() => {
+            const dataStr = JSON.stringify(analysis, null, 2);
+            const blob = new Blob([dataStr], {type: 'application/json'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `analysis-${new Date().toISOString()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+          }}>💾 Export Analysis (JSON)</button>
+          <button onClick={() => setAnalysis(null)} style={{marginLeft: '10px', background: '#e53e3e'}}>🗑️ Clear Analysis</button>
+        </div>
+      </div>
+    )}
+  </div>
+  );
+}
 export default App;
