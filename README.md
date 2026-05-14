@@ -48,14 +48,25 @@ npm run dev
 - Asked it response in JSON format.
 ```JSON
 {
-  "score": { "value": number, "label": string, "band": string, "justification": string, "confidence": "low|medium|high" },
-  "evidence": [ { "quote": string, "signal": "positive|negative|neutral", "dimension": string, "interpretation": string } ],
-  "kpiMapping": [ { "kpi": string, "evidence": string, "systemOrPersonal": "system|personal" } ],
-  "gaps": [ { "dimension": string, "detail": string } ],
-  "followUpQuestions": [ { "question": string, "targetGap": string, "lookingFor": string } ]
+  "score": { "value": "number", "label": "string", "band": "string", "justification": "string", "confidence": "low|medium|high" },
+  "evidence": [ { "quote": "string", "signal": "positive|negative|neutral", "dimension": "string", "interpretation": "string" } ],
+  "kpiMapping": [ { "kpi": "string", "evidence": "string", "systemOrPersonal": "system|personal" } ],
+  "gaps": [ { "dimension": "string", "detail": "string" } ],
+  "followUpQuestions": [ { "question": "string", "targetGap": "string", "lookingFor": "string" } ]
 }
 ```
 - Edited App.jsx to handle the JSON response.
 - Response time 30sec-2 min.
 - Model llama3.2:1b is not very effective and is inconsistent in it's result.
+
+## Step 6: Testing with Sample Transcripts
+- Rubric Scores around 5 to 7
+
+## Final Run
+1. Open two terminals
+- `cd backend && npm install && npm start`
+- `cd frontend && npm install && npm run dev`
+2. Application live at localhost:5173
+3. Use the UI to paste any transcript (or click sample buttons).
+
 
