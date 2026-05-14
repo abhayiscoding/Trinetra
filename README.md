@@ -1,4 +1,4 @@
-# Trinetra - Supervisor Feedback Analyzer
+# Trinethra - Supervisor Feedback Analyzer
 
 AI-assisted tool that analyzes superior transcripts and outputs an editable structured analysis using local ollama model.
 
@@ -69,4 +69,20 @@ npm run dev
 2. Application live at localhost:5173
 3. Use the UI to paste any transcript (or click sample buttons).
 
+
+## Architecture
+<img width="1355" height="778" alt="Screenshot 2026-05-14 215657" src="https://github.com/user-attachments/assets/1defc24e-4ddd-4e3b-9550-6ced398033c9" />
+
+
+## Design challenges
+1. One Prompt or Many?
+    - Two prompts on the first execution, first one telling the model how to analyze and respond. Second one sending the trascription with a reminder to respond in JSON format as instructed in the first.
+    - Then from second execution, sending only the prompt with transcription.
+2. Structured Output Reliability
+    - It's not very good, some time it fails to send proper JSON format and many times skipping some values in the JSON object.
+    - Currently I prompted it strictly respond in the defined schema.
+    - Future Improvement: The zod validation of the response before sending it to the frontend.
+3. Showing Uncertainty
+   - The LLM can to wrong, to tackle this problem, all the output is made editable separately in the UI.
+   - To avoid losing data to accidental refresh, there is a feature to download this data in JSON format.
 
