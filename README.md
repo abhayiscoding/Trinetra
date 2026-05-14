@@ -16,11 +16,11 @@ OUTPUT: 2 + 2 = 4
 - Used llama3.2:1b
     - Reason is it's being small in size.
     - Althrough it doesn't respond in JSON format properly.
-    - Installation instructions (here)[https://docs.ollama.com/quickstart]
+    - Installation instructions [here](https://docs.ollama.com/quickstart)
 
 ## Step 2 - Setting frontend
 ```bash
-npm create vite@latest my-react-app
+npm create vite@latest frontend
 npm install
 npm run dev
 ```
@@ -32,3 +32,11 @@ npm run dev
 - Paste `{"transcript":"How do say hi in japanese"}` in JSON under Body and POST request.
 - OUTPUT: "Konnichiwa", it can vary widely.
 - Files edited server.js, added: analyzePrompt.js
+
+## Step 4: Build React Frontend using AI
+- Asked AI to build a frontend UI that accepts string transcription, analyze button and another interface for displaying response.
+- Populated App.js, App.css file in frontend.
+- Since the fetch request was being blocked by cors policy, add CORS in server.js.
+> npm i cors
+> npm start
+

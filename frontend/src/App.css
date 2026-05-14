@@ -1,0 +1,122 @@
+body {
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background: #f5f7fb;
+  margin: 0;
+  padding: 20px;
+}
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+header h1 {
+  font-size: 1.8rem;
+  color: #1e3c72;
+}
+header p {
+  color: #2c5282;
+  border-left: 4px solid #e2e8f0;
+  padding-left: 1rem;
+}
+.input-section textarea {
+  width: 100%;
+  font-family: monospace;
+  font-size: 0.9rem;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+.sample-buttons {
+  margin: 12px 0;
+  display: flex;
+  gap: 12px;
+}
+.sample-buttons button {
+  background: #e9ecef;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+.analyze-btn {
+  background: #1e3c72;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 12px 0;
+}
+.analyze-btn:disabled {
+  background: #94a3b8;
+}
+.error {
+  background: #fed7d7;
+  color: #c53030;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 12px;
+}
+.results {
+  margin-top: 32px;
+}
+.card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+.score-card {
+  background: linear-gradient(135deg, #f0f9ff, #ffffff);
+  border-left: 6px solid #1e3c72;
+}
+.band {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-left: 12px;
+}
+.band.need-attention { background: #fed7d7; color: #9b2c2c; }
+.band.productivity { background: #fefcbf; color: #975a16; }
+.band.performance { background: #c6f6d5; color: #22543d; }
+.evidence-list li {
+  margin-bottom: 16px;
+  list-style: none;
+  border-left: 3px solid #cbd5e1;
+  padding-left: 16px;
+}
+.signal-positive { border-left-color: #48bb78; }
+.signal-negative { border-left-color: #f56565; }
+.signal-neutral { border-left-color: #a0aec0; }
+blockquote {
+  margin: 8px 0;
+  font-style: italic;
+  color: #2d3748;
+}
+.tag {
+  font-size: 0.7rem;
+  padding: 2px 8px;
+  border-radius: 12px;
+  margin-left: 8px;
+}
+.tag.system { background: #bee3f8; color: #2c5282; }
+.tag.personal { background: #fef5e7; color: #b7791f; }
+.q-meta {
+  font-size: 0.8rem;
+  color: #4a5568;
+}
+.info-icon {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background: #cbd5e1;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 12px;
+  cursor: help;
+  margin-left: 6px;
+}

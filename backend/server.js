@@ -1,7 +1,9 @@
 import express from 'express';
+import cors from 'cors';
 import { buildSystemPrompt, buildUserPrompt } from './analyzePrompt.js';
 
 const app = express();
+app.use(cors());
 app.use(express.json());
 
 const OLLAMA_URL = 'http://localhost:11434/api/generate';
